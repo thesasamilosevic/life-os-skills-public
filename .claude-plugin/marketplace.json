@@ -1,0 +1,51 @@
+{
+  "name": "milo-life-os",
+  "owner": {
+    "name": "MILO"
+  },
+  "metadata": {
+    "description": "MILO.LIFE.OS skills for clients. Each skill asks for your own details on its first run and saves them, so it fits your life without a custom copy."
+  },
+  "plugins": [
+    {
+      "name": "1-3-systems",
+      "source": "./1.0_mind/1.3_systems-and-structures",
+      "description": "Mind / Systems & Structures (1.3): ai-role-swot-analyst, voice-transcript-organizer, chat-context-manager."
+    },
+    {
+      "name": "3-1-personal",
+      "source": "./3.0_soul/3.1_personal-admin",
+      "description": "Soul / Personal Admin (3.1): purchase-analyst."
+    },
+    {
+      "name": "3-4-travel",
+      "source": "./3.0_soul/3.4_travel-and-lifestyle",
+      "description": "Soul / Travel & Lifestyle (3.4): spotify-playlist-manager."
+    },
+    {
+      "name": "4-1-business",
+      "source": "./4.0_purpose/4.1_business-admin",
+      "description": "Purpose / Business Admin (4.1): digital-asset-rules."
+    },
+    {
+      "name": "4-2-leadership",
+      "source": "./4.0_purpose/4.2_leadership",
+      "description": "Purpose / Leadership (4.2): market-direction-analyst."
+    },
+    {
+      "name": "4-4-marketing",
+      "source": "./4.0_purpose/4.4_marketing",
+      "description": "Purpose / Marketing (4.4, Branding inside): marketing-copy-writer."
+    },
+    {
+      "name": "4-5-content",
+      "source": "./4.0_purpose/4.5_content",
+      "description": "Purpose / Content (4.5): content-coach, voice-note-script-converter."
+    },
+    {
+      "name": "4-8-operations",
+      "source": "./4.0_purpose/4.8_operations",
+      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, software-project-planner."
+    }
+  ]
+}
