@@ -18,34 +18,9 @@
       "description": "Soul / Personal Admin (3.1): purchase-analyst."
     },
     {
-      "name": "3-4-travel",
-      "source": "./3.0_soul/3.4_travel-and-lifestyle",
-      "description": "Soul / Travel & Lifestyle (3.4): spotify-playlist-manager."
-    },
-    {
-      "name": "4-1-business",
-      "source": "./4.0_purpose/4.1_business-admin",
-      "description": "Purpose / Business Admin (4.1): digital-asset-rules."
-    },
-    {
-      "name": "4-2-leadership",
-      "source": "./4.0_purpose/4.2_leadership",
-      "description": "Purpose / Leadership (4.2): market-direction-analyst."
-    },
-    {
-      "name": "4-4-marketing",
-      "source": "./4.0_purpose/4.4_marketing",
-      "description": "Purpose / Marketing (4.4, Branding inside): marketing-copy-writer."
-    },
-    {
-      "name": "4-5-content",
-      "source": "./4.0_purpose/4.5_content",
-      "description": "Purpose / Content (4.5): content-coach, voice-note-script-converter."
-    },
-    {
       "name": "4-8-operations",
       "source": "./4.0_purpose/4.8_operations",
-      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, software-project-planner."
+      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder."
     }
   ]
 }
