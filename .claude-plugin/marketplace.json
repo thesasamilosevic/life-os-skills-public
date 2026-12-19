@@ -20,7 +20,7 @@
     {
       "name": "4-8-operations",
       "source": "./4.0_purpose/4.8_operations",
-      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder."
+      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, project-planner, notion-builder-agent."
     }
   ]
 }

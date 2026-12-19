@@ -1,7 +1,7 @@
 {
   "name": "4-8-operations",
   "version": "2.1.0",
-  "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder.",
+  "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, project-planner, notion-builder-agent.",
   "author": {
     "name": "MILO"
   }
