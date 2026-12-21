@@ -1,6 +1,6 @@
 # Where captured pieces go: save
 
-The routing rules both modes follow. Read before every run. Moved here from SKILL.md (where it was titled What this produces) on 2026-11-23 to keep SKILL.md near 1,500 words; text unchanged.
+The routing rules every run follows. Read before every run. Moved here from SKILL.md (where it was titled What this produces) on 2026-11-23 to keep SKILL.md near 1,500 words; text unchanged.
 
 The goal is not a pile of new markdown files. It is to pull the pieces that were learned, decided, created, or changed and fold them into their existing homes:
 
