@@ -15,7 +15,7 @@ In Claude: Customize > Plugins > Add > Add marketplace > Add from a repository, 
 In Claude Code:
 
 ```
-/plugin marketplace add thesasamilosevic/milo-life-os-public
+/plugin marketplace add thesasamilosevic/life-os-skills-public
 ```
 
 This repo is copied automatically from a private master. Changes made here are overwritten.
