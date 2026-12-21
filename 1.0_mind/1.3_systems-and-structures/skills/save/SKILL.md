@@ -9,7 +9,7 @@ description: >
   disposes of loose files, then commits and pushes the workspace backup repos. Moves, merges
   and archives without asking and reports them; only a permanent delete waits for approval.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 # SAVE
 
@@ -29,7 +29,7 @@ Save one chat before it closes. Chats pile up and context gets compressed, so `/
 ## THE FLOW AT A GLANCE
 
 1. Check the pillar folders and memory are connected.
-2. Extract, route, fold into memory, place keeper detail, dispose of loose files.
+2. Extract, route, fold into memory, place keeper detail, dispose of loose files, add the work log lines.
 3. BACKUP: commit and push every backup repo in reference/account.md.
 4. Close with a receipt.
 5. Moves, merges and archiving happen without asking and are reported. Only a permanent delete waits for a yes.
@@ -58,8 +58,9 @@ Goal: pull everything durable out of a chat, fold it into memory and the pillar 
    - Delete: actioned, throwaway, superseded, or already folded into memory. Deletes go to `life-os-cortex/00_to-delete`.
    - Artifacts: list every artifact this chat published. For one whose calls are all answered and applied, and whose outcomes already live in the skill, memory or Notion, propose deleting it (the delete waits for the user's yes and cannot be undone), then move its local source file to the sub-pillar's `00_archive` and mark its index row archived. Keep an artifact only when it still has a job: open questions, a live readout, or a page someone else uses.
    Checkpoint: moves into a sub-pillar, `00_archive` or `00_to-delete` need no approval, since each can be put back. Deleting a published artifact and emptying `00_to-delete` wait for the user's yes.
-6. **Back up.** Run BACKUP.
-7. **Close with a receipt.** See OUTPUT.
+6. **Log the work.** Add one line per finished piece of work from this chat to `life-os-cortex/1.0_work-log/YYYY-MM.md` (this month; make the file if it is missing), as `- YYYY-MM-DD · what was done`, in plain words, newest at the bottom. Skip lines already there.
+7. **Back up.** Run BACKUP.
+8. **Close with a receipt.** See OUTPUT.
 
 ## BACKUP
 
