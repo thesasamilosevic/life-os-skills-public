@@ -1,4 +1,4 @@
-# Extraction checklist: chat-context-manager
+# Extraction checklist: save
 
 Used in Decommission Step 1. Moved here from SKILL.md on 2026-11-23 to keep SKILL.md near 1,500 words; text unchanged.
 

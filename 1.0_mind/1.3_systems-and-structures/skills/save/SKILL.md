@@ -1,20 +1,22 @@
 ---
-name: chat-context-manager
+name: save
 description: >
-  Use when someone wants to capture and file the context from a chat before ending it, or to
-  run a periodic sweep that keeps the assistant's memory, context, and rules accurate. Triggers
-  include "decommission this chat", "pull the context before I close this", "capture this chat
-  and file it", "run my maintenance sweep", "clean up my chats and context", "audit your memory",
-  "are you still following my rules". Two modes: Decommission for one chat, Sweep for periodic
-  upkeep. Asks which mode to run, checks the target folders are connected first, folds durable
+  Use when someone types /save or /tidy, wants to capture and file the context from a chat
+  before ending it, wants the workspace backed up, or wants a periodic sweep that keeps the
+  assistant's memory, context, and rules accurate. Triggers include "/save", "save this",
+  "back it up", "decommission this chat", "pull the context before I close this", "capture this
+  chat and file it", "/tidy", "run my maintenance sweep", "clean up my chats and context",
+  "audit your memory", "are you still following my rules". Two modes: Save (Decommission) for
+  one chat, Tidy (Sweep) for periodic upkeep. Both end by committing and pushing the workspace
+  backup repos. Asks which mode to run, checks the target folders are connected first, folds durable
   pieces into the pillar memory and folders instead of writing new markdown, and disposes of
   loose files. Moves, merges and archives without asking and reports them; only a permanent delete waits for approval.
 metadata:
-  version: "0.2.2"
+  version: "0.3.0"
 ---
-# CHAT CONTEXT MANAGER
+# SAVE
 
-Keep the operator's AI context clean and current. Chats pile up, context gets compressed, and rules drift. This skill runs in two modes: Decommission captures one chat before it closes, Sweep is the periodic upkeep pass.
+Keep the operator's AI context clean and current. Chats pile up, context gets compressed, and rules drift. This skill runs in two modes: Save (`/save`, Decommission) captures one chat before it closes, Tidy (`/tidy`, Sweep) is the weekly upkeep pass. Both end with BACKUP, so the workspace on GitHub never falls behind.
 
 **Operating principle: compress, do not accumulate.** The job is to pull value out of a chat and fold it into what already exists, not to generate more files or more lines. Every pass should leave the memory and folders flat or leaner, never bigger for its own sake. Keep only what will get reused and is not already living in Notion or CLAUDE.md; if it is, link to it rather than copy it.
 
@@ -25,13 +27,15 @@ Keep the operator's AI context clean and current. Chats pile up, context gets co
 | SKILL.md | The run: mode choice, both modes, output, rules, retro |
 | reference/where-pieces-go.md | Where each captured piece lands: memory, keeper files, index lines, loose files |
 | reference/extraction-checklist.md | The checklist Decommission Step 1 works through |
+| reference/account.md | The backup repos BACKUP commits and pushes |
 | reference/lessons.md | Lessons from past runs, read before every run |
 ## THE FLOW AT A GLANCE
 
 1. Recommend a mode (Decommission or Sweep) and confirm it; check the pillar folders and memory are connected.
 2. Decommission: extract, route, fold into memory, place keeper detail, propose dispositions for loose files, close with a receipt.
 3. Sweep: check rule adherence, memory, context, integrations, and folder hygiene, then report with a numbered action list.
-4. Moves, merges and archiving happen without asking and are reported. Only a permanent delete waits for a yes.
+4. Both modes end with BACKUP: commit and push every backup repo in reference/account.md.
+5. Moves, merges and archiving happen without asking and are reported. Only a permanent delete waits for a yes.
 
 ## PREFLIGHT
 
@@ -43,7 +47,7 @@ Read reference/lessons.md first, every run. Lessons override the defaults below.
 
 ## INTAKE
 
-**Recommend the mode, then confirm.** Read the signals and propose a mode rather than asking cold. One chat winding down points to Decommission; a scheduled or periodic run, or an audit request, points to Sweep. Lead with the recommendation so the user confirms in one tap. Only fall back to an open question when the signals are genuinely split.
+**`/save` runs Save and `/tidy` runs Tidy, with no question.** Otherwise recommend the mode, then confirm. Read the signals and propose a mode rather than asking cold. One chat winding down points to Decommission; a scheduled or periodic run, or an audit request, points to Sweep. Lead with the recommendation so the user confirms in one tap. Only fall back to an open question when the signals are genuinely split.
 
 ## STEPS
 
@@ -63,7 +67,8 @@ Goal: pull everything durable out of a chat, fold it into memory and the pillar 
    - Delete: actioned, throwaway, superseded, or already folded into memory. Deletes go to `life-os-cortex/00_to-delete`.
    - Artifacts: list every artifact this chat published. For one whose calls are all answered and applied, and whose outcomes already live in the skill, memory or Notion, propose deleting it (the delete waits for the user's yes and cannot be undone), then move its local source file to the sub-pillar's `00_archive` and mark its index row archived. Keep an artifact only when it still has a job: open questions, a live readout, or a page someone else uses.
    Checkpoint: moves into a sub-pillar, `00_archive` or `00_to-delete` need no approval, since each can be put back. Deleting a published artifact and emptying `00_to-delete` wait for the user's yes.
-6. **Close with a receipt.** See OUTPUT.
+6. **Back up.** Run BACKUP.
+7. **Close with a receipt.** See OUTPUT.
 
 ### Mode 2: Maintenance sweep
 
@@ -76,19 +81,34 @@ Run these checks and report findings under each heading.
 3. **Context refresh.** Check that the always-on context (CLAUDE.md, pillar memory and index files, role and preference notes) still matches how the user works now. Update anything out of date and report the change.
 4. **Integrations.** Note any connectors or tools that look broken, disconnected, or unused since the last sweep. You cannot reconnect them yourself, so surface them plainly.
 5. **Folder and memory hygiene.** Scan the pillar folders and memory for duplicates, near-duplicates, files fully superseded, loose files that belong in a sub-pillar, and index rows that no longer match the files on disk. Always run these checks (life-os-folder-audit F4 and F9, 2026-11-27): nothing loose at the workspace root beyond the README map; every file listed in its `X.0-index.md`; every name lowercase with dashes and numbered without clashes; no side-by-side versions (`-1`, `-2`, `v2`); and every draft whose YAML review-by date has passed. Carry out the merges, moves, and cleanups and report them; a retired file goes to `00_archive` or `00_to-delete`, never straight to a permanent delete.
-6. **Report.** See OUTPUT.
+6. **Back up.** Run BACKUP, after the report is saved so the report goes up too.
+7. **Report.** See OUTPUT.
+
+## BACKUP
+
+Commit and push every repo listed in reference/account.md, so the GitHub copy matches the Mac. Pushing to the user's own private backup repos is routine and needs no ask; that is what /save and /tidy are for. For each repo:
+
+1. **Check the lock.** If `.git/index.lock` exists and no git process is running (`pgrep -x git`), it is stale: remove it and say so. A stale lock makes commits fail silently.
+2. **Sync first.** `git fetch`, then compare `main` with `origin/main`. If behind, `git pull --ff-only`. If the two have split, stop for that repo and report it; never force-push.
+3. **Stage by name.** List changes with `git status --porcelain`. Look at every path before staging it, then stage the paths by name (`git add -- <path> ...`), never `git add -A` or `git add .`. Skip anything that looks private (money, health, people matters, contracts, contact lists) and add a matching rule to that repo's `.gitignore` instead, or move it into a `private/` folder, which the backup repo ignores everywhere.
+4. **Scan for secrets.** Run `git diff --cached` through a check for keys and tokens (`sk-`, `sk-ant-`, `ghp_`, `gho_`, `github_pat_`, `AKIA`, `xox`, `AIza`, `ntn_`, `sk_live_`, `-----BEGIN ... PRIVATE KEY`) and for `.env` files. On a hit, unstage that file, leave it out, and put it in NEEDS YOU.
+5. **Commit and push.** One commit per repo, message saying what this chat or sweep changed in a line. Push, then confirm `main` and `origin/main` match.
+6. **Report.** One line per repo in the receipt: commit hash and file count, or "nothing to commit", or what stopped it.
+
+A repo in the list that is missing on disk gets a line in NEEDS YOU, never a new clone.
 
 ## OUTPUT
 
-**Decommission receipt.** Give a one-line tally of the net change: facts added, merged, retired; files moved, deleted. It makes the compression visible. Then tell the user the chat is safe to archive or delete in the app. This skill never touches app chat history itself.
+**Save receipt.** Give a one-line tally of the net change: facts added, merged, retired; files moved, deleted; then the BACKUP line per repo. It makes the compression visible. Then tell the user the chat is safe to archive or delete in the app. This skill never touches app chat history itself.
 
-**Sweep report.** Lead with a one-line state-of-context summary, then the findings under the five check headings, then NEEDS YOU, the few items that wait for the user, and DONE, one line per change made. Save it as `YYYY-MM-DD-context-maintenance-sweep.md` in `3.0_life-pillars/1.0_mind/1.3_systems-&-structures/context-maintenance-sweeps/`, never at the workspace root, and add its row to `1.0-index.md`.
+**Tidy report.** Lead with a one-line state-of-context summary, then the findings under the five check headings, then NEEDS YOU, the few items that wait for the user, and DONE, one line per change made. Save it as `YYYY-MM-DD-context-maintenance-sweep.md` in `3.0_life-pillars/1.0_mind/1.3_systems-&-structures/context-maintenance-sweeps/`, never at the workspace root, and add its row to `1.0-index.md`.
 
 ## RULES
 
 - Safety rule for both modes: only a permanent, irreversible action waits for a clear yes (deleting a published artifact, emptying `00_to-delete`, anything outside the workspace). Moves, merges, archiving and memory corrections proceed and are reported (the user, 2026-12-18).
 - Never rewrite the body of an archived transcript; decode or banner instead.
 - Never touch app chat history.
+- Never force-push, never `git add -A`, never commit a file the secret scan flagged.
 - Never stage captured context in a scratch, outputs, or temporary folder.
 - A new memory file and its index line are written in the same action.
 - Unattended sweeps apply only clearly-safe additive fixes and hold every delete, move, or merge.

@@ -1,4 +1,4 @@
-# Where captured pieces go: chat-context-manager
+# Where captured pieces go: save
 
 The routing rules both modes follow. Read before every run. Moved here from SKILL.md (where it was titled What this produces) on 2026-11-23 to keep SKILL.md near 1,500 words; text unchanged.
 
