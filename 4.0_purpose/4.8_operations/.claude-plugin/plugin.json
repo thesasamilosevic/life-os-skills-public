@@ -1,6 +1,6 @@
 {
   "name": "4-8-operations",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, project-planner, notion-builder-agent, grilling, grill-me.",
   "author": {
     "name": "MILO"
