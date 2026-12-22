@@ -1,5 +1,5 @@
 ---
-name: purchase-analyst
+name: plan-purchase
 description: >
   Use when someone wants help researching a purchase with rigor: comparing options,
   vetting a brand, or deciding whether to buy. Triggers include "should I buy this",

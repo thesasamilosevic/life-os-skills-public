@@ -4,9 +4,9 @@ MILO.LIFE.OS skills for clients. Each skill asks for your own details on its fir
 
 | Plugin | Skills |
 | --- | --- |
-| `1-3-systems` | ai-role-swot-analyst, voice-transcript-organizer, save |
-| `3-1-personal` | purchase-analyst |
-| `4-8-operations` | prompt-builder, va-task-builder, project-planner, notion-builder-agent, grilling, grill-me |
+| `1-3-systems` | ai-role-swot-analyst, sort-transcript, save |
+| `3-1-personal` | plan-purchase |
+| `4-8-operations` | build-prompt, delegate-task, plan-project, build-notion, grilling, grill-me |
 
 ## Install
 

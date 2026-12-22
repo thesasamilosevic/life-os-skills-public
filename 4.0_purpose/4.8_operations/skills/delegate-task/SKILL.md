@@ -1,5 +1,5 @@
 ---
-name: va-task-builder
+name: delegate-task
 description: >
   Your AI virtual assistant. Learns a repeat task from one Loom, writes its own checklist,
   runs it, gets better from every correction, hands a task to a person, and audits what to

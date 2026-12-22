@@ -1,5 +1,5 @@
 ---
-name: project-planner
+name: plan-project
 description: >
   Plans a project that is not software, from first thought to a filed, running project in
   your MILO.LIFE.OS Notion. Reads your Notion for context, takes you through the planning

@@ -1,5 +1,5 @@
 ---
-name: voice-transcript-organizer
+name: sort-transcript
 description: >
   Use when someone has a raw voice-note transcript or brain dump and wants it organized
   into structured thinking. Triggers include "organize this transcript", "clean up my

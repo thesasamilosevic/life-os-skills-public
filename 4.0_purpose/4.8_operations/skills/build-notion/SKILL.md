@@ -1,5 +1,5 @@
 ---
-name: notion-builder-agent
+name: build-notion
 description: Your Notion builder. Use for any Notion build or fix: a new database, views and columns, status or checkbox, a database audit, or formatting a page so it reads like the rest of the user's system. Triggers include "build a database for", "design the views", "should this be a status or a checkbox", "audit this database", "format this page", "clean up this page", "where should this live".
 ---
 

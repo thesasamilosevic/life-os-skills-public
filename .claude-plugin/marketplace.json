@@ -10,17 +10,17 @@
     {
       "name": "1-3-systems",
       "source": "./1.0_mind/1.3_systems-and-structures",
-      "description": "Mind / Systems & Structures (1.3): ai-role-swot-analyst, voice-transcript-organizer, save."
+      "description": "Mind / Systems & Structures (1.3): ai-role-swot-analyst, sort-transcript, save."
     },
     {
       "name": "3-1-personal",
       "source": "./3.0_soul/3.1_personal-admin",
-      "description": "Soul / Personal Admin (3.1): purchase-analyst."
+      "description": "Soul / Personal Admin (3.1): plan-purchase."
     },
     {
       "name": "4-8-operations",
       "source": "./4.0_purpose/4.8_operations",
-      "description": "Purpose / Operations (4.8): prompt-builder, va-task-builder, project-planner, notion-builder-agent, grilling, grill-me."
+      "description": "Purpose / Operations (4.8): build-prompt, delegate-task, plan-project, build-notion, grilling, grill-me."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-name: prompt-builder
+name: build-prompt
 description: >
   Use when someone wants to build, sharpen, or score a prompt. Triggers include "help
   me write a prompt", "improve this prompt", "make this prompt better", "score my
